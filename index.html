@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Diouf Sister's</title>
+<meta name="description" content="Maison Diouf Sister's : snacks, plats rapides, jus naturels et douceurs faits maison. Commande sur WhatsApp.">
+<link rel="icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Yellowtail&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux, simple et soigné, comme une petite maison de cuisine familiale.
+   IDEA: le logo lui-même — le grand disque jaune derrière la toque devient le fil du site.
+   PICTURE: les plats posés sur des disques jaunes, comme dans le logo.
+   COLOUR and TYPE: blanc, brun chocolat #622906, jaune soleil #FFDB4D ; Paytone One + Yellowtail + DM Sans.
+   LAYOUT: comme La Fusion — en-tête, accueil, bienvenue, à propos, 4 offres, carte, bandeau final, pied de page. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1d0f07);--soft:light-dark(#fff8e1,#2a170b);--ink:light-dark(#3b1a05,#fbeee0);--brown:light-dark(#622906,#ffdb4d);--yellow:#ffdb4d;--muted:light-dark(#7a5a44,#cdb39c);--line:light-dark(#f0e3cf,#3d2414);--card:light-dark(#ffffff,#26150b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Paytone One","DM Sans",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance;color:var(--brown)}
+.kick{font-family:Yellowtail,cursive;font-size:26px;color:light-dark(#b8860b,#ffdb4d);display:block;margin-bottom:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(56px,8vw,110px) 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--brown);transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.fill{background:var(--brown);color:light-dark(#fff,#1d0f07)}
+.btn.line{color:var(--brown)}.btn.line:hover{background:var(--brown);color:light-dark(#fff,#1d0f07)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ EN-TÊTE ============ -->
+<style>
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.brand img{height:62px;width:auto}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a{text-decoration:none;font-weight:500;font-size:15px;position:relative;padding:6px 0}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--yellow);transition:width .25s}
+.nav a:not(.btn):hover::after{width:100%}
+.nav .btn{min-height:42px;padding:0 20px;font-size:15px}
+.burger{display:none;background:none;border:0;width:46px;height:46px;cursor:pointer;color:var(--brown)}
+@media(max-width:860px){
+ .burger{display:grid;place-items:center}
+ .nav{position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,18px) 22px;display:none}
+ .nav.open{display:flex}
+ .nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+ .nav .btn{margin-top:16px;justify-content:center;border-bottom:2px solid var(--brown)}
+}
+</style>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#accueil" aria-label="Maison Diouf Sister's, accueil"><img src="images/logo.png" alt="Logo Maison Diouf Sister's"></a>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav class="nav" id="nav">
+   <a href="#accueil">Accueil</a>
+   <a href="#carte">Notre carte</a>
+   <a href="#boissons">Boissons</a>
+   <a href="#apropos">À propos</a>
+   <a href="#contact">Contact</a>
+   <a class="btn fill wa" href="#" data-msg="Bonjour Maison Diouf Sister's ! Je voudrais passer une commande.">Commander</a>
+  </nav>
+ </div>
+</header>
+
+<!-- ============ ACCUEIL (HERO) ============ -->
+<style>
+.hero{position:relative;min-height:clamp(560px,calc(100vh - 76px),860px);display:grid;align-items:center;color:#fff;overflow:hidden;background:#2b1204;isolation:isolate}
+.slides{position:absolute;inset:0;z-index:-2}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.6s ease}
+.slides img.on{opacity:1;animation:zoom 7s ease-out forwards}
+@keyframes zoom{from{transform:scale(1.04)}to{transform:scale(1.16)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(43,18,4,.88) 0%,rgba(43,18,4,.62) 50%,rgba(43,18,4,.3) 100%)}
+.hero .wrap{width:100%;padding-block:60px 90px}
+.hero .txt{max-width:640px}
+.hero .place{font-size:14px;font-weight:700;color:var(--yellow);letter-spacing:.02em}
+.hero h1{color:#fff;font-size:clamp(40px,6.2vw,74px);margin:12px 0 20px}
+.hero p{font-size:18px;color:rgba(255,255,255,.88);max-width:30em;margin:0 0 32px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hero .btn.fill{background:var(--yellow);border-color:var(--yellow);color:#3b1a05}
+.hero .btn.line{border-color:#fff;color:#fff}.hero .btn.line:hover{background:#fff;color:#3b1a05}
+.dots{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:4px}
+.dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5);transition:all .3s}
+.dots button[aria-current=true]::before{width:28px;border-radius:6px;background:var(--yellow)}
+@media(max-width:600px){.hero::after{background:linear-gradient(180deg,rgba(43,18,4,.55),rgba(43,18,4,.88))}}
+</style>
+<section class="hero" id="accueil">
+ <div class="slides" id="slides" aria-hidden="true">
+  <img class="on" src="images/mini-pizzas.jpg" alt="">
+  <img src="images/pastels.jpg" alt="">
+  <img src="images/wrap-poulet.jpg" alt="">
+  <img src="images/nems.jpg" alt="">
+  <img src="images/bissap.jpg" alt="">
+ </div>
+ <div class="wrap">
+  <div class="txt">
+   <span class="place">Dakar · Cuisine faite maison</span>
+   <h1>Le bon goût de la maison, préparé par des sœurs</h1>
+   <p>Pastels, nems, chaussons, wraps, mini pizzas, jus naturels et gâteaux : tout est fait à la main, avec de bons produits et beaucoup d'amour.</p>
+   <div class="ctas">
+    <a class="btn fill" href="#carte">Voir la carte</a>
+    <a class="btn line wa" href="#" data-msg="Bonjour Maison Diouf Sister's ! Je voudrais passer une commande.">Commander sur WhatsApp</a>
+   </div>
+  </div>
+ </div>
+ <div class="dots" id="dots" aria-label="Choisir une photo"></div>
+</section>
+
+<!-- ============ BIENVENUE ============ -->
+<style>
+.welcome{background:var(--soft);text-align:center}
+.welcome h2{font-size:clamp(32px,4.6vw,48px);margin-bottom:10px}
+.welcome .sub{font-size:20px;font-weight:700;color:var(--muted);margin:0 0 20px}
+.welcome p{max-width:640px;margin:0 auto;font-size:17px}
+</style>
+<section class="band welcome">
+ <div class="wrap reveal">
+  <span class="kick">Bienvenue</span>
+  <h2>Bienvenue chez Maison Diouf Sister's</h2>
+  <p class="sub">Des saveurs d'ici, faites comme à la maison</p>
+  <p>Chez nous, chaque recette se prépare à la main, en petites quantités, pour garder le goût du fait maison. Pour un petit creux, un anniversaire, une réunion ou un événement en famille, on prépare vos commandes avec soin.</p>
+ </div>
+</section>
+
+<!-- ============ IMAGE QUI SE REFERME AU DÉFILEMENT ============ -->
+<style>
+.closer{position:relative;height:230vh;background:var(--bg)}
+.closer .stick{position:sticky;top:76px;height:calc(100vh - 76px);overflow:hidden;display:grid;place-items:center}
+.closer .disc{position:absolute;width:min(62vmin,520px);aspect-ratio:1;border-radius:50%;background:var(--yellow)}
+.closer .img{position:absolute;inset:0;clip-path:circle(var(--r,100%) at 50% 50%);will-change:clip-path}
+.closer .img img{width:100%;height:100%;object-fit:cover;transform:scale(var(--s,1.15))}
+.closer .img::after{content:"";position:absolute;inset:0;background:rgba(43,18,4,.35)}
+.closer .say{position:relative;z-index:2;text-align:center;color:#fff;padding:0 20px;opacity:var(--o,1);transform:translateY(var(--y,0))}
+.closer .say .kick{color:var(--yellow);font-size:30px}
+.closer .say h2{color:#fff;font-size:clamp(34px,5.4vw,62px);text-shadow:0 4px 24px rgba(0,0,0,.35)}
+@media (prefers-reduced-motion:reduce){.closer{height:auto}.closer .stick{position:relative;height:70vh}.closer .disc{display:none}}
+</style>
+<section class="closer" id="closer" aria-label="Préparé à la main">
+ <div class="stick">
+  <div class="disc"></div>
+  <div class="img"><img src="images/chaussons-viande.jpg" alt="Chaussons à la viande dorés au four" loading="lazy"></div>
+  <div class="say">
+   <span class="kick">Fait main</span>
+   <h2>Préparé avec amour, servi avec le sourire</h2>
+  </div>
+ </div>
+</section>
+
+<!-- ============ À PROPOS ============ -->
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.about .pic{position:relative}
+.about .pic::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:var(--yellow);left:-6%;top:-8%;z-index:0}
+.about .pic img{position:relative;border-radius:28px;width:100%;aspect-ratio:4/3.4;object-fit:cover;box-shadow:0 24px 50px rgba(98,41,6,.22)}
+.about h2{font-size:clamp(32px,4.4vw,46px);margin-bottom:18px}
+.about p{color:var(--muted);font-size:17px;margin:0 0 16px;max-width:34em}
+.about .btn{margin-top:10px}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}.about .pic{max-width:480px}}
+</style>
+<section class="band about" id="apropos">
+ <div class="wrap">
+  <div class="pic reveal"><img src="images/gateau-pommes.jpg" alt="Gâteau aux pommes fait maison, saupoudré de sucre glace" loading="lazy"></div>
+  <div class="reveal">
+   <span class="kick">Une histoire de sœurs</span>
+   <h2>Une cuisine de partage et de confiance</h2>
+   <p>Maison Diouf Sister's, c'est d'abord une histoire de famille : des sœurs qui aiment cuisiner et faire plaisir. Leurs recettes viennent de la maison, et chaque commande est préparée comme pour leurs proches.</p>
+   <p>Pas de chichis : de bons produits, des recettes simples et le soin du détail, du premier pastel jusqu'au dernier verre de bissap.</p>
+   <a class="btn line" href="#contact">Nous contacter</a>
+  </div>
+ </div>
+</section>
+
+<!-- ============ NOS OFFRES (4 blocs) ============ -->
+<style>
+.offers{background:var(--brown);color:light-dark(#fff,#1d0f07)}
+.offers h2{color:inherit;text-align:center;font-size:clamp(30px,4.2vw,44px);margin-bottom:44px}
+.offers .kick{text-align:center;color:light-dark(#ffdb4d,#622906)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.offer{text-align:center;padding:30px 18px;border-radius:24px;background:color-mix(in srgb,currentColor 7%,transparent)}
+.offer .ic{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:light-dark(#ffdb4d,#622906);display:grid;place-items:center;color:light-dark(#622906,#ffdb4d)}
+.offer h3{color:inherit;font-size:22px;margin-bottom:8px}
+.offer p{margin:0;font-size:15px;opacity:.85}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.grid4{grid-template-columns:1fr}}
+</style>
+<section class="band offers">
+ <div class="wrap">
+  <span class="kick reveal">Ce qu'on vous prépare</span>
+  <h2 class="reveal">Tout ce qu'il faut pour se régaler</h2>
+  <div class="grid4">
+   <div class="offer reveal"><div class="ic"><svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M6 32c0-11 8-20 18-20s18 9 18 20z"/><path d="M12 32c2-3 4-3 6 0s4 3 6 0 4-3 6 0 4 3 6 0" stroke-linecap="round"/></svg></div><h3>Snacks salés</h3><p>Pastels, nems et chaussons à la viande, dorés et croustillants.</p></div>
+   <div class="offer reveal"><div class="ic"><svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><circle cx="18" cy="20" r="3.5" fill="currentColor"/><circle cx="29" cy="18" r="3" fill="currentColor"/><circle cx="27" cy="30" r="3.5" fill="currentColor"/></svg></div><h3>Plats rapides</h3><p>Wraps garnis et mini pizzas, parfaits pour midi ou un petit creux.</p></div>
+   <div class="offer reveal"><div class="ic"><svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M12 14h24l-3 28H15z"/><path d="M28 14l4-9h5" stroke-linecap="round"/><path d="M13.5 24h21"/></svg></div><h3>Jus naturels</h3><p>Bissap, jus de mangue et autres jus frais, bien sucrés comme il faut.</p></div>
+   <div class="offer reveal"><div class="ic"><svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M8 40h32V24H8z"/><path d="M8 30c4 3 8 3 12 0s8-3 12 0 6 2 8 0"/><path d="M24 24v-8" stroke-linecap="round"/><path d="M24 10c2 2 2 4 0 6-2-2-2-4 0-6z" fill="currentColor"/></svg></div><h3>Douceurs</h3><p>Gâteaux maison pour le goûter, les fêtes et les anniversaires.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ LA CARTE ============ -->
+<style>
+.menu h2{font-size:clamp(32px,4.6vw,48px);text-align:center;margin-bottom:12px}
+.menu .kick,.menu .intro{text-align:center}
+.menu .intro{color:var(--muted);max-width:560px;margin:0 auto 30px}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:40px}
+.tabs button{font:600 15px "DM Sans",sans-serif;min-height:44px;padding:0 22px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:all .2s}
+.tabs button[aria-pressed=true]{background:var(--brown);border-color:var(--brown);color:light-dark(#fff,#1d0f07)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(98,41,6,.14)}
+.card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--soft)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.05)}
+.card .bd{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.card .cat{font-size:13px;font-weight:700;color:var(--muted)}
+.card h3{font-size:22px;margin:4px 0 8px}
+.card p{margin:0 0 18px;color:var(--muted);font-size:15px;flex:1}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card .price{font-weight:700;color:var(--brown);white-space:nowrap}
+.card .btn{min-height:42px;padding:0 18px;font-size:14px}
+.note{text-align:center;font-size:13px;color:var(--muted);margin-top:28px}
+</style>
+<section class="band menu" id="carte">
+ <div class="wrap">
+  <span class="kick reveal">Notre carte</span>
+  <h2 class="reveal">Fait maison, tous les jours</h2>
+  <p class="intro reveal">Choisissez ce qui vous fait envie et commandez directement sur WhatsApp. Pour les grandes quantités et les événements, contactez-nous à l'avance.</p>
+  <div class="tabs" role="group" aria-label="Filtrer la carte" id="tabs"></div>
+  <div class="cards" id="cards"></div>
+  <p class="note">Les prix seront bientôt affichés. En attendant, demandez-les sur WhatsApp.</p>
+  <span id="boissons"></span>
+ </div>
+</section>
+
+<!-- ============ BANDEAU FINAL ============ -->
+<style>
+.cta{background:var(--yellow);color:#3b1a05;overflow:hidden}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:40px}
+.cta h2{color:#622906;font-size:clamp(30px,4.4vw,48px);margin-bottom:16px}
+.cta p{font-size:18px;margin:0 0 26px;max-width:32em}
+.cta .btn{border-color:#622906}.cta .btn.fill{background:#622906;color:#fff}
+.cta .round{border-radius:50%;overflow:hidden;aspect-ratio:1;border:10px solid #fff;box-shadow:0 20px 44px rgba(98,41,6,.3);max-width:360px;justify-self:center;width:100%}
+.cta .round img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.cta .wrap{grid-template-columns:1fr}.cta .round{max-width:260px}}
+</style>
+<section class="band cta">
+ <div class="wrap">
+  <div class="reveal">
+   <h2>Une envie ? On s'occupe de tout.</h2>
+   <p>Savourez une cuisine simple, généreuse et faite maison, pour vous, votre famille ou vos invités. Un message suffit.</p>
+   <a class="btn fill wa" href="#" data-msg="Bonjour Maison Diouf Sister's ! Je voudrais passer une commande.">Commander maintenant</a>
+  </div>
+  <div class="round reveal"><img src="images/nems.jpg" alt="Nems croustillants servis sur salade" loading="lazy"></div>
+ </div>
+</section>
+
+<!-- ============ PIED DE PAGE ============ -->
+<style>
+.foot{background:light-dark(#3b1a05,#120904);color:#f6e6d4;padding:clamp(50px,7vw,80px) 0 28px}
+.foot .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:36px}
+.foot .logo{background:#fff;border-radius:50%;width:150px;height:150px;display:grid;place-items:center;padding:14px;margin-bottom:16px}
+.foot h4{font-family:"Paytone One",sans-serif;font-weight:400;color:var(--yellow);font-size:19px;margin:0 0 16px}
+.foot p,.foot li{margin:0 0 10px;font-size:15px;opacity:.88}
+.foot ul{list-style:none;padding:0;margin:0}
+.foot a{text-decoration:none}.foot a:hover{color:var(--yellow)}
+.social{display:flex;gap:12px;margin-top:6px}
+.social a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);transition:background .2s}
+.social a:hover{background:var(--yellow);color:#3b1a05}
+.legal{border-top:1px solid rgba(255,255,255,.14);margin-top:44px;padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;opacity:.75}
+@media(max-width:900px){.foot .cols{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.foot .cols{grid-template-columns:1fr}}
+</style>
+<footer class="foot" id="contact">
+ <div class="wrap">
+  <div class="cols">
+   <div>
+    <div class="logo"><img src="images/logo.png" alt="Maison Diouf Sister's"></div>
+    <p>Cuisine faite maison : snacks, plats rapides, jus naturels et douceurs.</p>
+   </div>
+   <div>
+    <h4>Contacts</h4>
+    <ul>
+     <li>Dakar, Sénégal</li>
+     <li>WhatsApp : <a class="wa" href="#" data-msg="Bonjour Maison Diouf Sister's !"><span class="wa-num">numéro à ajouter</span></a></li>
+     <li>Commandes tous les jours</li>
+    </ul>
+   </div>
+   <div>
+    <h4>Accès direct</h4>
+    <ul>
+     <li><a href="#accueil">Accueil</a></li>
+     <li><a href="#carte">Notre carte</a></li>
+     <li><a href="#boissons">Boissons</a></li>
+     <li><a href="#apropos">À propos</a></li>
+    </ul>
+   </div>
+   <div>
+    <h4>Suivez-nous</h4>
+    <div class="social">
+     <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+     <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v7h4v-7h3l1-4h-4V8.6c0-.4.3-.6 1-.6z"/></svg></a>
+     <a href="#" aria-label="TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.4 2.4 1.9 4 4.3 4.2v3.4c-1.6 0-3-.5-4.3-1.3v6.2A5.5 5.5 0 1 1 10.5 10v3.5a2.1 2.1 0 1 0 2.1 2.1V3z"/></svg></a>
+     <a class="wa" href="#" data-msg="Bonjour Maison Diouf Sister's !" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+    </div>
+   </div>
+  </div>
+  <div class="legal">
+   <span>© <span id="year"></span> Maison Diouf Sister's. Tous droits réservés.</span>
+   <span>Site réalisé par <strong>Jamono.tech</strong></span>
+  </div>
+ </div>
+</footer>
+
+<script>
+{
+/* ===== À MODIFIER : numéro WhatsApp au format international, sans + ni espaces (ex. 221771234567) ===== */
+const WHATSAPP = "";
+
+/* ===== La carte : ajoutez un prix entre guillemets, ex. price: "500 FCFA" ===== */
+const MENU = [
+ {cat:"Snacks salés", name:"Pastels", img:"pastels.jpg", desc:"Chaussons frits bien croustillants, servis avec leur sauce piquante.", price:""},
+ {cat:"Snacks salés", name:"Nems", img:"nems.jpg", desc:"Rouleaux croustillants garnis à la viande, servis avec salade et sauce.", price:""},
+ {cat:"Snacks salés", name:"Chaussons à la viande", img:"chaussons-viande.jpg", desc:"Pâte dorée au four et farce de viande hachée bien assaisonnée.", price:""},
+ {cat:"Plats rapides", name:"Wrap au poulet", img:"wrap-poulet.jpg", desc:"Galette grillée garnie de poulet en sauce, généreux et fondant.", price:""},
+ {cat:"Plats rapides", name:"Mini pizzas", img:"mini-pizzas.jpg", desc:"Petites pizzas au fromage fondu et rondelles de saucisson.", price:""},
+ {cat:"Boissons", name:"Bissap", img:"bissap.jpg", desc:"Jus de fleurs d'hibiscus, frais et parfumé à la menthe.", price:""},
+ {cat:"Boissons", name:"Jus de mangue", img:"jus-mangue.jpg", desc:"Jus onctueux et bien frais, fait à partir de fruits.", price:""},
+ {cat:"Douceurs", name:"Gâteau aux pommes", img:"gateau-pommes.jpg", desc:"Gâteau moelleux aux morceaux de pomme, parfait pour le goûter.", price:""}
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const waLink = msg => WHATSAPP ? "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg) : "#contact";
+
+const cats = ["Tout", ...new Set(MENU.map(m => m.cat))];
+const tabs = document.getElementById("tabs"), cards = document.getElementById("cards");
+let current = "Tout";
+
+function renderTabs(){
+ tabs.innerHTML = cats.map(c => `<button type="button" data-cat="${esc(c)}" aria-pressed="${c===current}">${esc(c)}</button>`).join("");
+}
+function renderCards(){
+ const list = MENU.filter(m => current==="Tout" || m.cat===current);
+ cards.innerHTML = list.map(m => `
+  <article class="card">
+   <div class="ph"><img src="images/${esc(m.img)}" alt="${esc(m.name)}" loading="lazy"></div>
+   <div class="bd">
+    <span class="cat">${esc(m.cat)}</span>
+    <h3>${esc(m.name)}</h3>
+    <p>${esc(m.desc)}</p>
+    <div class="row">
+     <span class="price">${esc(m.price || "Prix sur demande")}</span>
+     <a class="btn fill" href="${esc(waLink("Bonjour Maison Diouf Sister's ! Je voudrais commander : " + m.name))}" target="_blank" rel="noopener">Commander</a>
+    </div>
+   </div>
+  </article>`).join("");
+}
+tabs.addEventListener("click", e => {
+ const b = e.target.closest("button"); if(!b) return;
+ current = b.dataset.cat; renderTabs(); renderCards();
+});
+renderTabs(); renderCards();
+
+/* Lien "Boissons" du menu : affiche directement les boissons */
+document.querySelectorAll('a[href="#boissons"]').forEach(a => a.addEventListener("click", e => {
+ e.preventDefault(); current = "Boissons"; renderTabs(); renderCards();
+ document.getElementById("carte").scrollIntoView({behavior:"smooth"});
+}));
+
+/* Boutons WhatsApp */
+document.querySelectorAll(".wa").forEach(a => {
+ a.href = waLink(a.dataset.msg || "Bonjour !");
+ if(WHATSAPP){ a.target = "_blank"; a.rel = "noopener"; }
+});
+if(WHATSAPP) document.querySelectorAll(".wa-num").forEach(s => s.textContent = "+" + WHATSAPP.replace(/^(\d{3})(\d{2})(\d{3})(\d{2})(\d{2})$/, "$1 $2 $3 $4 $5"));
+
+/* Menu mobile */
+const burger = document.getElementById("burger"), nav = document.getElementById("nav");
+burger.addEventListener("click", () => { const o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
+nav.addEventListener("click", e => { if(e.target.closest("a")){ nav.classList.remove("open"); burger.setAttribute("aria-expanded", false); } });
+
+/* Apparition douce au défilement */
+const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add("on"); io.unobserve(en.target); } }), {threshold:.12});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Diaporama de l'accueil */
+const imgs = [...document.querySelectorAll("#slides img")], dots = document.getElementById("dots");
+let idx = 0, timer = null;
+dots.innerHTML = imgs.map((_, i) => `<button type="button" aria-label="Photo ${i+1}" aria-current="${i===0}"></button>`).join("");
+const dotBtns = [...dots.children];
+function show(i){
+ imgs[idx].classList.remove("on"); dotBtns[idx].setAttribute("aria-current", false);
+ idx = (i + imgs.length) % imgs.length;
+ const im = imgs[idx]; im.style.animation = "none"; void im.offsetWidth; im.style.animation = "";
+ im.classList.add("on"); dotBtns[idx].setAttribute("aria-current", true);
+}
+function play(){ clearInterval(timer); if(!calm) timer = setInterval(() => show(idx + 1), 5500); }
+dots.addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; show(dotBtns.indexOf(b)); play(); });
+play();
+
+/* Image qui se referme en cercle pendant le défilement */
+const closer = document.getElementById("closer"), cImg = closer.querySelector(".img"), cSay = closer.querySelector(".say"), disc = closer.querySelector(".disc");
+let ticking = false;
+function closeImage(){
+ ticking = false;
+ const r = closer.getBoundingClientRect(), span = r.height - innerHeight;
+ const p = Math.min(Math.max(-r.top / span, 0), 1);
+ const full = Math.hypot(innerWidth, innerHeight) / 2;
+ const ease = 1 - Math.pow(1 - p, 2);
+ const rad = full * (1 - ease) + (disc.offsetWidth / 2 - 14) * ease * (p < .85 ? 1 : (1 - p) / .15);
+ cImg.style.setProperty("--r", Math.max(rad, 0) + "px");
+ cImg.style.setProperty("--s", (1.15 - .15 * p).toFixed(3));
+ cSay.style.setProperty("--o", Math.max(1 - p * 2.2, 0).toFixed(3));
+ cSay.style.setProperty("--y", (-p * 60) + "px");
+}
+if(!calm){
+ addEventListener("scroll", () => { if(!ticking){ ticking = true; requestAnimationFrame(closeImage); } }, {passive:true});
+ addEventListener("resize", closeImage);
+ closeImage();
+}
+}
+</script>
+</body>
+</html>
